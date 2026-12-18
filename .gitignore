@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.db-wal
+*.db-shm
+api_token
+.env
+.env.*
+!.env.example
+.agent-board/
+.design/refs/*
+!.design/refs/concept-scifi-optical-starliner-20261216-153203.jpg
+
+dist/

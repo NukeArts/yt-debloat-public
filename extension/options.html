@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yt-debloat — Settings</title>
+  <script src="theme_prefs.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="options.css">
+  <link rel="stylesheet" href="options_standalone.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="28" height="28" fill="none" shape-rendering="geometricPrecision">
+            <circle cx="32" cy="32" r="30" fill="#16191D"></circle>
+            <path d="M 49 32 A 17 17 0 1 1 32 15" stroke="#F4F3EE" stroke-width="7.5" stroke-linecap="round"></path>
+            <circle cx="32" cy="32" r="5.5" fill="#F4F3EE"></circle>
+            <circle cx="44" cy="20" r="7" fill="#FF5322"></circle>
+          </svg>
+        </span>
+        <span class="brand-name">yt-debloat</span>
+      </div>
+      <div class="header-status-wrap">
+        <span id="header-status-pill" class="header-status-pill" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="header-status-text" class="header-status-text">Synced · 0 channels · 0 videos</span>
+        </span>
+      </div>
+      <div class="header-right">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="icon-btn"
+          aria-label="Switch to dark theme"
+          aria-pressed="true"
+        >
+          <svg
+            id="theme-icon-sun"
+            class="theme-svg is-hidden"
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="3.5"></circle>
+            <line x1="10" y1="2.2" x2="10" y2="4.1"></line>
+            <line x1="10" y1="15.9" x2="10" y2="17.8"></line>
+            <line x1="2.2" y1="10" x2="4.1" y2="10"></line>
+            <line x1="15.9" y1="10" x2="17.8" y2="10"></line>
+            <line x1="4.5" y1="4.5" x2="5.8" y2="5.8"></line>
+            <line x1="14.2" y1="14.2" x2="15.5" y2="15.5"></line>
+            <line x1="15.5" y1="4.5" x2="14.2" y2="5.8"></line>
+            <line x1="5.8" y1="14.2" x2="4.5" y2="15.5"></line>
+          </svg>
+          <svg
+            id="theme-icon-moon"
+            class="theme-svg"
+            viewBox="0 0 20 20"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M16.2 12.1A6.5 6.5 0 0 1 7.9 3.8a6.6 6.6 0 1 0 8.3 8.3z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="options-main">
+    <section class="surface-card sync-card" aria-label="Local catalog summary and sync">
+      <div class="sync-top-row">
+        <div class="sync-counts" aria-label="Local catalog counts">
+          <span class="sync-count-item"><strong id="count-channels">0</strong> Channels</span>
+          <span class="sync-count-sep" aria-hidden="true">·</span>
+          <span class="sync-count-item"><strong id="count-videos">0</strong> Videos</span>
+          <span class="sync-count-sep" aria-hidden="true">·</span>
+          <span class="sync-count-item"><strong id="count-liked-seeds">0</strong> Liked Seeds</span>
+        </div>
+        <div class="sync-actions">
+          <button id="sync-liked-btn" type="button" class="btn btn-quiet">Sync Liked</button>
+          <button
+            id="refresh-now-btn"
+            type="button"
+            class="icon-btn refresh-icon-btn"
+            aria-label="Refresh feed catalog"
+          >
+            <svg
+              class="refresh-svg"
+              viewBox="0 0 20 20"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M16.5 10a6.5 6.5 0 1 1-1.9-4.6"></path>
+              <polyline points="16.5 3.5 16.5 7.5 12.5 7.5"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="sync-status-section">
+        <p id="sync-subs-feedback" class="sync-status-text" role="status" aria-live="polite">
+          Auto-syncs automatically when signed in to YouTube
+        </p>
+        <div id="sync-progress-bar" class="sync-progress-bar" aria-hidden="true">
+          <span class="sync-progress-fill"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="standalone-controls-card" class="surface-card settings-card" aria-label="Feed settings">
+      <div class="tabs-header">
+        <div class="tab-strip" role="tablist" aria-label="Settings tabs">
+          <button
+            type="button"
+            class="tab-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-standalone-tab="mix"
+            data-tab-num="01"
+          >Feed Mix</button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-standalone-tab="rules"
+            data-tab-num="02"
+          >Channels</button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-standalone-tab="seeds"
+            data-tab-num="03"
+          >Seeds</button>
+          <button
+            type="button"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-standalone-tab="hidden"
+            data-tab-num="04"
+          >Hidden</button>
+        </div>
+      </div>
+
+      <div class="tab-panel" role="tabpanel" data-standalone-panel="mix">
+        <div class="mix-bar-wrap">
+          <div class="mix-bar-preview" aria-hidden="true">
+            <span id="mix-seg-sub" class="mix-seg mix-seg-sub" style="width: 35%"></span>
+            <span id="mix-seg-rel" class="mix-seg mix-seg-rel" style="width: 40%"></span>
+            <span id="mix-seg-ser" class="mix-seg mix-seg-ser" style="width: 25%"></span>
+            <span id="mix-seg-seeds" class="mix-seg mix-seg-seeds" style="width: 0%"></span>
+          </div>
+          <div class="mix-legend" aria-hidden="true">
+            <span class="legend-item">
+              <span class="legend-dot dot-sub"></span>
+              <span>Subscriptions</span>
+              <span id="legend-sub-val" class="legend-val">35%</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot dot-rel"></span>
+              <span>Related</span>
+              <span id="legend-rel-val" class="legend-val">40%</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot dot-ser"></span>
+              <span>Random Discovery</span>
+              <span id="legend-ser-val" class="legend-val">25%</span>
+            </span>
+            <span class="legend-item">
+              <span class="legend-dot dot-seeds"></span>
+              <span>Seeds</span>
+              <span id="legend-seeds-val" class="legend-val">0%</span>
+            </span>
+          </div>
+        </div>
+
+        <form id="mix-form" class="settings-form" novalidate>
+          <div class="mix-sliders-grid">
+            <div class="slider-row">
+              <label for="mix-sub" class="slider-label-row">
+                <span class="slider-label-name">
+                  <span class="legend-dot dot-sub" aria-hidden="true"></span>
+                  <span>Subscriptions</span>
+                </span>
+                <span id="mix-sub-val" class="slider-val">35%</span>
+              </label>
+              <input id="mix-sub" type="range" min="0" max="100" step="5" value="35" class="mix-range range-sub">
+            </div>
+            <div class="slider-row">
+              <label for="mix-rel" class="slider-label-row">
+                <span class="slider-label-name">
+                  <span class="legend-dot dot-rel" aria-hidden="true"></span>
+                  <span>Related</span>
+                </span>
+                <span id="mix-rel-val" class="slider-val">40%</span>
+              </label>
+              <input id="mix-rel" type="range" min="0" max="100" step="5" value="40" class="mix-range range-rel">
+            </div>
+            <div class="slider-row">
+              <label for="mix-ser" class="slider-label-row">
+                <span class="slider-label-name">
+                  <span class="legend-dot dot-ser" aria-hidden="true"></span>
+                  <span>Random Discovery</span>
+                </span>
+                <span id="mix-ser-val" class="slider-val">25%</span>
+              </label>
+              <input id="mix-ser" type="range" min="0" max="100" step="5" value="25" class="mix-range range-ser">
+            </div>
+            <div class="slider-row">
+              <label for="mix-seeds" class="slider-label-row">
+                <span class="slider-label-name">
+                  <span class="legend-dot dot-seeds" aria-hidden="true"></span>
+                  <span>Seeds</span>
+                </span>
+                <span id="mix-seeds-val" class="slider-val">0%</span>
+              </label>
+              <input id="mix-seeds" type="range" min="0" max="100" step="5" value="0" class="mix-range range-seeds">
+            </div>
+          </div>
+
+          <div class="switch-row">
+            <span id="mix-liked-seeds-label" class="switch-label">Use synced Liked Videos as Seeds</span>
+            <button
+              id="mix-liked-seeds"
+              type="button"
+              class="toggle-switch is-on"
+              role="switch"
+              aria-checked="true"
+              aria-labelledby="mix-liked-seeds-label"
+            >
+              <span class="toggle-thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="switch-row">
+            <div class="switch-copy">
+              <span id="explore-enabled-label" class="switch-label">Show Explore Categories on Home</span>
+              <span class="switch-hint">Browse logged-out main categories without affecting your Feed Mix.</span>
+            </div>
+            <button
+              id="explore-enabled-toggle"
+              type="button"
+              class="toggle-switch is-on"
+              role="switch"
+              aria-checked="true"
+              aria-labelledby="explore-enabled-label"
+            >
+              <span class="toggle-thumb" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="mix-footer-row">
+            <span id="mix-total-badge" class="mix-total-text">Auto-balanced · 100%</span>
+            <div class="action-row">
+              <button id="mix-reset-btn" type="button" class="btn-ghost-text">Reset</button>
+              <button id="mix-save-btn" type="submit" class="btn btn-primary">Save Mix</button>
+            </div>
+          </div>
+          <p id="mix-feedback" class="tab-feedback" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <div class="tab-panel is-hidden" role="tabpanel" data-standalone-panel="rules">
+        <div class="list-toolbar">
+          <input
+            id="rules-search-input"
+            type="search"
+            class="text-input"
+            placeholder="Filter synced channels by name or ID…"
+            aria-label="Filter synced channels by name or ID"
+            autocomplete="off"
+          >
+        </div>
+        <div id="rules-filter-bar" class="rules-filter-bar" role="group" aria-label="Filter channels by status">
+          <button type="button" class="rules-filter-btn is-active" data-rules-filter="all" aria-pressed="true">
+            <span>All</span><span class="rules-filter-count" data-rules-count="all">0</span>
+          </button>
+          <button type="button" class="rules-filter-btn" data-rules-filter="weighted" aria-pressed="false">
+            <span>Weighted</span><span class="rules-filter-count" data-rules-count="weighted">0</span>
+          </button>
+          <button type="button" class="rules-filter-btn" data-rules-filter="snoozed" aria-pressed="false">
+            <span>Snoozed</span><span class="rules-filter-count" data-rules-count="snoozed">0</span>
+          </button>
+          <button type="button" class="rules-filter-btn" data-rules-filter="blocked" aria-pressed="false">
+            <span>Blocked</span><span class="rules-filter-count" data-rules-count="blocked">0</span>
+          </button>
+        </div>
+        <div id="rules-list" class="compact-list"></div>
+        <button id="rules-more-btn" type="button" class="btn btn-quiet is-hidden">Show more</button>
+        <p id="rules-feedback" class="tab-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="tab-panel is-hidden" role="tabpanel" data-standalone-panel="seeds">
+        <form id="seed-form" class="list-toolbar" novalidate>
+          <input
+            id="seed-video-input"
+            type="text"
+            class="text-input mono-input"
+            placeholder="YouTube video URL or 11-char ID"
+            aria-label="YouTube video URL or 11-character ID"
+            autocomplete="off"
+          >
+          <input
+            id="seed-title-input"
+            type="text"
+            class="text-input"
+            placeholder="Optional label"
+            aria-label="Optional seed label"
+            autocomplete="off"
+          >
+          <button id="seed-add-btn" type="submit" class="btn btn-primary">Add Seed</button>
+        </form>
+        <div id="seeds-list" class="compact-list"></div>
+        <p id="seeds-feedback" class="tab-feedback" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="tab-panel is-hidden" role="tabpanel" data-standalone-panel="hidden">
+        <div class="hidden-toolbar">
+          <span id="hidden-summary-text" class="hidden-summary-text">No hidden videos</span>
+          <button id="hidden-clear-btn" type="button" class="btn btn-quiet btn-sm is-hidden">Restore All</button>
+        </div>
+        <div id="hidden-list" class="compact-list"></div>
+        <p id="hidden-feedback" class="tab-feedback" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <details id="how-it-works" class="info-details">
+      <summary class="details-summary">How it works &amp; permissions</summary>
+      <div class="details-body">
+        <ul class="info-list">
+          <li>
+            <strong>100% private in your browser:</strong> Runs entirely locally using browser IndexedDB storage, public YouTube Atom RSS feeds, and unauthenticated public discovery lookups — no external server or account credentials required.
+          </li>
+          <li>
+            <strong>Minimal permissions:</strong> Only requests access to <code>youtube.com</code>, local browser storage, and background refresh alarms — no browsing history, OAuth keys, or third-party trackers.
+          </li>
+          <li>
+            <strong>Automatic background sync:</strong> When you are signed in to YouTube, yt-debloat quietly syncs your subscriptions in the background on this device (and you can optionally click <strong>Sync Liked</strong> to use Liked Videos as Seeds). When signed out, it uses neutral Random Discovery and Explore categories automatically.
+          </li>
+          <li>
+            <strong>Independent project:</strong> yt-debloat is not affiliated with, endorsed by, or sponsored by YouTube or Google LLC. YouTube™ is a trademark of Google LLC.
+          </li>
+        </ul>
+      </div>
+    </details>
+  </main>
+
+  <script src="domain_shared.js"></script>
+  <script src="dom_helpers_core.js"></script>
+  <script src="dom_helpers_cards.js"></script>
+  <script src="dom_helpers.js"></script>
+  <script src="runtime_client.js"></script>
+  <script src="options_hidden.js"></script>
+  <script src="options_standalone.js"></script>
+  <script src="options_lifecycle.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

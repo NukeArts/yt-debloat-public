@@ -1,0 +1,582 @@
+/* Chamfered Bulkhead Tabs, Segmented Glass-Block Mix Meter, Sliders, Channels & Seeds */
+
+.settings-card {
+  padding-top: 0;
+  gap: 18px;
+}
+
+.tabs-header {
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--bg-recessed);
+  box-shadow: var(--recess-shadow);
+  margin: 0 -22px;
+  padding: 8px 22px 0;
+}
+
+.tab-strip {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* 45-degree Chamfered Bulkhead Navigation Tabs */
+.tab-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 16px 0 18px;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  margin-bottom: -1px;
+  background-color: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%, 0 10px);
+  transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.tab-btn::before {
+  content: attr(data-tab-num);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-btn:hover {
+  color: var(--text-primary);
+  background-color: var(--bg-panel);
+}
+
+.tab-btn.is-active {
+  color: var(--text-primary);
+  background-color: var(--bg-panel);
+  border-color: var(--border-strong);
+  box-shadow: inset 0 2px 0 var(--accent-strong);
+}
+
+.tab-btn.is-active::before {
+  color: var(--accent-text);
+}
+
+.tab-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tab-feedback {
+  margin: -6px 0 0;
+  min-height: 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.tab-feedback.is-ok {
+  color: var(--ok-text);
+}
+
+.tab-feedback.is-warn {
+  color: var(--warn-text);
+}
+
+.tab-feedback.is-error {
+  color: var(--danger-text);
+}
+
+/* Unified Segmented Glass-Block Feed Mix Instrument Panel */
+.mix-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 4px;
+  background-color: var(--bg-recessed);
+  border: 1px solid var(--border);
+  box-shadow: var(--recess-shadow);
+}
+
+.mix-bar-preview {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 20px;
+  gap: 2px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  overflow: hidden;
+  background-color: var(--bg-canvas);
+}
+
+.mix-bar-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    transparent 0 10px,
+    var(--bg-recessed) 10px 12px
+  );
+  opacity: 0.85;
+}
+
+.mix-seg {
+  height: 100%;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  transition: width 0.12s ease;
+}
+
+.mix-seg[style*="width: 0%"],
+.mix-seg[style*="width:0%"] {
+  display: none;
+}
+
+.mix-seg-sub { background-color: var(--mix-sub); }
+.mix-seg-rel { background-color: var(--mix-rel); }
+.mix-seg-ser { background-color: var(--mix-ser); }
+.mix-seg-seeds { background-color: var(--mix-seeds); }
+
+.mix-legend {
+  display: flex;
+  align-items: center;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.legend-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.dot-sub { background-color: var(--mix-sub); }
+.dot-rel { background-color: var(--mix-rel); }
+.dot-ser { background-color: var(--mix-ser); }
+.dot-seeds { background-color: var(--mix-seeds); }
+
+.legend-val {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* 2x2 Color-Matched Range Sliders */
+.mix-sliders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 22px;
+}
+
+.slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.slider-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.slider-label-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.slider-val {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  min-width: 40px;
+  text-align: right;
+}
+
+.mix-range {
+  --range-color: var(--mix-sub);
+  --range-pct: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  margin: 4px 0;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: linear-gradient(
+    to right,
+    var(--range-color) 0%,
+    var(--range-color) var(--range-pct),
+    var(--bg-recessed) var(--range-pct),
+    var(--bg-recessed) 100%
+  );
+  cursor: pointer;
+}
+
+.mix-range.range-sub { --range-color: var(--mix-sub); }
+.mix-range.range-rel { --range-color: var(--mix-rel); }
+.mix-range.range-ser { --range-color: var(--mix-ser); }
+.mix-range.range-seeds { --range-color: var(--mix-seeds); }
+
+.mix-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background-color: var(--bg-panel);
+  border: 2px solid var(--range-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+.mix-range::-moz-range-thumb {
+  width: 14px;
+  height: 18px;
+  border-radius: 3px;
+  background-color: var(--bg-panel);
+  border: 2px solid var(--range-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  cursor: pointer;
+}
+
+.mix-range::-moz-range-track {
+  height: 6px;
+  border-radius: 2px;
+  background: transparent;
+}
+
+/* Tactile Orange Hardware Toggle Switch */
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.switch-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.switch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.switch-hint {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Hardware slide switch (.toggle-switch / .toggle-thumb) is shared in tokens.css. */
+
+/* Feed Mix Footer */
+.mix-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.mix-total-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+}
+
+.mix-total-text.is-invalid {
+  color: var(--warn-text);
+  font-weight: 600;
+}
+
+/* Channel Rules & Seeds Lists (Natural Page Flow, Zero Nested Scroll Traps) */
+.list-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.list-toolbar .text-input {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.compact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.compact-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: 4px;
+  background-color: var(--bg-recessed);
+  border: 1px solid var(--border);
+  box-shadow: var(--recess-shadow);
+}
+
+.row-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 180px;
+}
+
+.row-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.row-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rule-btn-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  flex: 0 0 auto;
+}
+
+.rule-btn {
+  min-height: 32px;
+  padding: 0 10px;
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-panel);
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.rule-btn:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.rule-btn.is-active {
+  background-color: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+}
+
+.rule-btn.is-active[data-rule="quarantine"] {
+  background-color: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}
+
+.rule-btn.is-active[data-rule="mute"] {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+.empty-list-msg {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 4px;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* 02 Channels Status Filters & Custom Weight / Snooze Chips */
+.rules-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.rules-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background-color: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.rules-filter-btn:hover {
+  background-color: var(--bg-elevated);
+  color: var(--text-primary);
+}
+
+.rules-filter-count {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.rules-filter-btn.is-active {
+  background-color: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+}
+
+.rules-filter-btn.is-active .rules-filter-count {
+  color: var(--on-accent);
+}
+
+.row-title-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+
+.weight-chip.is-up {
+  background-color: var(--ok-bg);
+  border-color: var(--ok-border);
+  color: var(--ok-text);
+}
+
+.weight-chip.is-down,
+.snooze-chip {
+  background-color: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}
+
+/* 04 Hidden Videos Tab Toolbar */
+.hidden-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hidden-summary-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .tabs-header {
+    margin: 0 -14px;
+    padding: 8px 14px 0;
+  }
+
+  .tab-strip {
+    gap: 5px;
+  }
+
+  .tab-btn {
+    min-height: 38px;
+    padding: 0 11px 0 14px;
+    font-size: 11.5px;
+  }
+
+  .mix-sliders-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .rule-btn {
+    min-height: 36px;
+  }
+}

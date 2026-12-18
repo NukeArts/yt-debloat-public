@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>yt-debloat</title>
+  <script src="theme_prefs.js"></script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <div class="popup-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="24" height="24" fill="none" shape-rendering="geometricPrecision">
+            <circle cx="32" cy="32" r="30" fill="#16191D"></circle>
+            <path d="M 49 32 A 17 17 0 1 1 32 15" stroke="#F4F3EE" stroke-width="7.5" stroke-linecap="round"></path>
+            <circle cx="32" cy="32" r="5.5" fill="#F4F3EE"></circle>
+            <circle cx="44" cy="20" r="7" fill="#FF5322"></circle>
+          </svg>
+        </span>
+        <span class="brand-name">yt-debloat</span>
+      </div>
+      <span id="health-pill" class="health-pill is-online" role="status" aria-live="polite">
+        <span id="health-dot" class="health-dot" aria-hidden="true"></span>
+        <span id="health-label" class="health-label">Ready</span>
+      </span>
+    </header>
+
+    <main class="popup-main">
+      <section id="master-card" class="master-card is-active" aria-label="Master feed toggle">
+        <div class="master-copy">
+          <span class="master-eyebrow">YouTube Feed</span>
+          <span id="master-status" class="master-status">Active — Anti-Bubble Feed</span>
+        </div>
+        <button
+          id="master-toggle"
+          type="button"
+          class="toggle-switch is-on"
+          role="switch"
+          aria-checked="true"
+          aria-labelledby="master-status"
+        >
+          <span class="toggle-thumb" aria-hidden="true"></span>
+        </button>
+      </section>
+
+      <div id="action-grid" class="action-grid" role="group" aria-label="Quick actions">
+        <button id="shuffle-btn" type="button" class="btn-quiet action-btn">Shuffle Feed</button>
+      </div>
+
+      <section id="popup-mix-card" class="popup-mix-card" aria-label="Live feed mix">
+        <div class="popup-mix-head">
+          <span class="popup-mix-title">Feed Mix · Live</span>
+          <button id="popup-mix-reset" type="button" class="popup-mix-reset">Reset</button>
+        </div>
+        <div class="popup-mix-bar" aria-hidden="true">
+          <span id="popup-mix-seg-sub" class="popup-mix-seg is-sub"></span>
+          <span id="popup-mix-seg-rel" class="popup-mix-seg is-rel"></span>
+          <span id="popup-mix-seg-ser" class="popup-mix-seg is-ser"></span>
+          <span id="popup-mix-seg-seeds" class="popup-mix-seg is-seeds"></span>
+        </div>
+        <div class="popup-mix-sliders">
+          <label class="popup-mix-row" for="popup-mix-sub">
+            <span class="popup-mix-label"><span class="popup-mix-dot is-sub" aria-hidden="true"></span>Subs</span>
+            <input id="popup-mix-sub" class="popup-mix-range is-sub" type="range" min="0" max="100" step="1" value="35">
+            <span id="popup-mix-sub-val" class="popup-mix-val">35%</span>
+          </label>
+          <label class="popup-mix-row" for="popup-mix-rel">
+            <span class="popup-mix-label"><span class="popup-mix-dot is-rel" aria-hidden="true"></span>Related</span>
+            <input id="popup-mix-rel" class="popup-mix-range is-rel" type="range" min="0" max="100" step="1" value="40">
+            <span id="popup-mix-rel-val" class="popup-mix-val">40%</span>
+          </label>
+          <label class="popup-mix-row" for="popup-mix-ser">
+            <span class="popup-mix-label"><span class="popup-mix-dot is-ser" aria-hidden="true"></span>Discovery</span>
+            <input id="popup-mix-ser" class="popup-mix-range is-ser" type="range" min="0" max="100" step="1" value="25">
+            <span id="popup-mix-ser-val" class="popup-mix-val">25%</span>
+          </label>
+          <label class="popup-mix-row" for="popup-mix-seeds">
+            <span class="popup-mix-label"><span class="popup-mix-dot is-seeds" aria-hidden="true"></span>Seeds</span>
+            <input id="popup-mix-seeds" class="popup-mix-range is-seeds" type="range" min="0" max="100" step="1" value="0">
+            <span id="popup-mix-seeds-val" class="popup-mix-val">0%</span>
+          </label>
+        </div>
+      </section>
+
+      <p id="status-message" class="status-slot" role="status" aria-live="polite"></p>
+    </main>
+
+    <footer class="popup-footer">
+      <span class="footer-meta">Local · 100% private</span>
+      <div class="footer-utils">
+        <button
+          id="theme-toggle"
+          type="button"
+          class="footer-icon-btn"
+          aria-label="Switch to dark theme"
+          aria-pressed="true"
+        >
+          <svg
+            id="theme-icon-sun"
+            class="theme-svg is-hidden"
+            viewBox="0 0 20 20"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="10" cy="10" r="3.5"></circle>
+            <line x1="10" y1="2.2" x2="10" y2="4.1"></line>
+            <line x1="10" y1="15.9" x2="10" y2="17.8"></line>
+            <line x1="2.2" y1="10" x2="4.1" y2="10"></line>
+            <line x1="15.9" y1="10" x2="17.8" y2="10"></line>
+            <line x1="4.5" y1="4.5" x2="5.8" y2="5.8"></line>
+            <line x1="14.2" y1="14.2" x2="15.5" y2="15.5"></line>
+            <line x1="15.5" y1="4.5" x2="14.2" y2="5.8"></line>
+            <line x1="5.8" y1="14.2" x2="4.5" y2="15.5"></line>
+          </svg>
+          <svg
+            id="theme-icon-moon"
+            class="theme-svg"
+            viewBox="0 0 20 20"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M16.2 12.1A6.5 6.5 0 0 1 7.9 3.8a6.6 6.6 0 1 0 8.3 8.3z"></path>
+          </svg>
+        </button>
+        <button id="settings-btn" type="button" class="footer-link">Settings ⚙</button>
+      </div>
+    </footer>
+  </div>
+
+  <script src="domain_shared.js"></script>
+  <script src="dom_helpers_core.js"></script>
+  <script src="dom_helpers_cards.js"></script>
+  <script src="dom_helpers.js"></script>
+  <script src="runtime_client.js"></script>
+  <script src="popup_mix.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

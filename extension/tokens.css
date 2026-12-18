@@ -1,0 +1,292 @@
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("fonts/chakra-petch-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Chakra Petch";
+  src: url("fonts/chakra-petch-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("fonts/space-grotesk-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Light Theme (Default) — Ceramic Starliner Console */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #ecece6;
+  --bg-panel: #f5f4ef;
+  --bg-card: #e2e1d9;
+  --bg-recessed: #e2e1d9;
+  --bg-elevated: #dad8cf;
+  --border: #c9c7bd;
+  --border-strong: #a7a498;
+  --ceramic-hi: rgba(255, 255, 255, 0.72);
+  --recess-shadow: inset 0 1px 3px rgba(22, 25, 29, 0.08);
+  --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), 0 1px 2px rgba(22, 25, 29, 0.06);
+
+  --optical-bay: #16191d;
+  --optical-card: #1d2228;
+  --optical-border: #2e3540;
+  --optical-ink: #f2f4f7;
+  --optical-muted: #a9b1bc;
+
+  --text-primary: #16191d;
+  --text-secondary: #3a3f47;
+  --text-muted: #52565c;
+
+  --accent-strong: #d93e12;
+  --accent-text: #bf340d;
+  --accent-hover: #bf340d;
+  --accent-hi: #ff5322;
+  --on-accent: #ffffff;
+  --focus-ring: #d93e12;
+  --sub-text: #00667e;
+  --switch-thumb-on: #ffffff;
+  --switch-thumb-off: #52565c;
+
+  --mix-sub: #008fb0;
+  --mix-rel: #c98200;
+  --mix-ser: #d93e12;
+  --mix-seeds: #1b7f5c;
+  --status-dot-ok: #1b7f5c;
+
+  --ok-bg: #e4f3ec;
+  --ok-border: #8ec9ae;
+  --ok-text: #156e4c;
+
+  --warn-bg: #faf0da;
+  --warn-border: #dfb764;
+  --warn-text: #8a5100;
+
+  --danger-bg: #fceaea;
+  --danger-border: #e5a3a0;
+  --danger-text: #b42318;
+
+  --font-display: "Chakra Petch", "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* Dark Theme (Persisted) — Deep-Space Optical Deck */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: #111418;
+  --bg-panel: #181c22;
+  --bg-card: #0b0e11;
+  --bg-recessed: #0b0e11;
+  --bg-elevated: #222831;
+  --border: #2d343e;
+  --border-strong: #434d5b;
+  --ceramic-hi: rgba(255, 255, 255, 0.05);
+  --recess-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
+  --panel-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 1px 3px rgba(0, 0, 0, 0.35);
+
+  --optical-bay: #0b0e11;
+  --optical-card: #151920;
+  --optical-border: #272f3a;
+  --optical-ink: #f2f4f7;
+  --optical-muted: #a9b1bc;
+
+  --text-primary: #eef1f4;
+  --text-secondary: #b9c1cb;
+  --text-muted: #9aa3ae;
+
+  --accent-strong: #d93e12;
+  --accent-text: #ff6a3d;
+  --accent-hover: #bf340d;
+  --accent-hi: #ff6a3d;
+  --on-accent: #ffffff;
+  --focus-ring: #ff6a3d;
+  --sub-text: #6cd0e8;
+  --switch-thumb-on: #ffffff;
+  --switch-thumb-off: #9aa3ae;
+
+  --mix-sub: #008fb0;
+  --mix-rel: #c98200;
+  --mix-ser: #d93e12;
+  --mix-seeds: #1b7f5c;
+  --status-dot-ok: #29b382;
+
+  --ok-bg: #112a20;
+  --ok-border: #255a44;
+  --ok-text: #7ee2b0;
+
+  --warn-bg: #302310;
+  --warn-border: #6b4c1e;
+  --warn-text: #f5c26b;
+
+  --danger-bg: #35171d;
+  --danger-border: #702d3a;
+  --danger-text: #ff9aa8;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+/* Shared Precision Mechanical Hardware Slide Switch (Popup & Settings) */
+.toggle-switch {
+  position: relative;
+  width: 48px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background-color: var(--bg-recessed);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.16), inset 0 0 0 1px var(--border-strong);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.toggle-switch::before,
+.toggle-switch::after {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.toggle-switch::before {
+  content: "I";
+  left: 9px;
+  color: var(--on-accent);
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.toggle-switch::after {
+  content: "O";
+  right: 8px;
+  color: var(--text-muted);
+  opacity: 0.75;
+  transition: opacity 0.12s ease;
+}
+
+.toggle-switch:hover {
+  background-color: var(--bg-elevated);
+}
+
+.toggle-switch.is-on {
+  background-color: var(--accent-strong);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24), inset 0 0 0 1px rgba(0, 0, 0, 0.16);
+}
+
+.toggle-switch.is-on::before {
+  opacity: 0.95;
+}
+
+.toggle-switch.is-on::after {
+  opacity: 0;
+}
+
+.toggle-switch.is-on:hover {
+  background-color: var(--accent-hover);
+}
+
+.toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 18px;
+  border-radius: 2px;
+  background-color: var(--switch-thumb-off);
+  background-image: linear-gradient(
+    90deg,
+    transparent 6px,
+    rgba(255, 255, 255, 0.22) 6px,
+    rgba(255, 255, 255, 0.22) 7.5px,
+    transparent 7.5px,
+    transparent 12.5px,
+    rgba(255, 255, 255, 0.22) 12.5px,
+    rgba(255, 255, 255, 0.22) 14px,
+    transparent 14px
+  );
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateX(0);
+  transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.14s ease;
+  pointer-events: none;
+}
+
+.toggle-switch.is-on .toggle-thumb {
+  background-color: var(--switch-thumb-on);
+  background-image: linear-gradient(
+    90deg,
+    transparent 6px,
+    rgba(22, 25, 29, 0.16) 6px,
+    rgba(22, 25, 29, 0.16) 7.5px,
+    transparent 7.5px,
+    transparent 12.5px,
+    rgba(22, 25, 29, 0.16) 12.5px,
+    rgba(22, 25, 29, 0.16) 14px,
+    transparent 14px
+  );
+  transform: translateX(22px);
+}

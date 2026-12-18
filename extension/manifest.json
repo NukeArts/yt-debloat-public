@@ -1,0 +1,87 @@
+{
+  "manifest_version": 3,
+  "name": "yt-debloat",
+  "version": "0.2.15",
+  "description": "100% local, private anti-bubble Home and Up Next feed for YouTube, running directly in your browser.",
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "domain_shared.js",
+        "dom_helpers_core.js",
+        "dom_helpers_cards.js",
+        "dom_helpers.js",
+        "runtime_client.js",
+        "sub_extractor_parsers.js",
+        "liked_extractor.js",
+        "sub_extractor.js",
+        "content/shadow_styles_base.js",
+        "content/shadow_styles_cards.js",
+        "content/shadow_styles_overlays.js",
+        "content/autoplay_and_state.js",
+        "content/dom_slots.js",
+        "content/host_watchdog.js",
+        "content/actions_and_toasts.js",
+        "content/render_chrome.js",
+        "content/render_feed.js",
+        "content/sync.js",
+        "content/bucket_feed.js",
+        "content/explore_feed.js",
+        "content/navigation.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content_preload.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "action": {
+    "default_title": "yt-debloat",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "fonts/*.woff2"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
